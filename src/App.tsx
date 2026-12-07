@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, AlertTriangle, ArrowDownToLine, Check, CircleHelp, Clock3, FastForward, Pause, Play, RotateCcw, SkipForward, SlidersHorizontal, Users } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { DEFAULT_PARAMS, EpidemicSimulation, validateParams, type Agent, type HealthState, type HistoryPoint, type SimulationParams, type SimulationSnapshot } from '@/lib/simulation';
 
 type ParamKey = keyof SimulationParams;
@@ -76,8 +77,8 @@ function SeriesChart({ history }: { history: HistoryPoint[] }) {
         <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
           {[100, 50, 0].map((tick) => (
             <div className="flex items-center gap-2" key={tick}>
-              <span className="mono w-7 text-right text-[9px] text-[#8b958c]">{Math.round(max * tick / 100)}</span>
-              <div className="h-px flex-1 border-t border-dashed border-[#e7e2d8]" />
+              <span className="mono w-7 text-right text-[9px] text-[var(--c-8b958c)]">{Math.round(max * tick / 100)}</span>
+              <div className="h-px flex-1 border-t border-dashed border-[var(--c-e7e2d8)]" />
             </div>
           ))}
         </div>
@@ -89,11 +90,11 @@ function SeriesChart({ history }: { history: HistoryPoint[] }) {
         </svg>
       </div>
       <div className="ml-9 mt-1 flex justify-between">
-        {ticks.map((tick, i) => <span className="mono text-[9px] text-[#8b958c]" key={`${tick}-${i}`}>tick {tick}</span>)}
+        {ticks.map((tick, i) => <span className="mono text-[9px] text-[var(--c-8b958c)]" key={`${tick}-${i}`}>tick {tick}</span>)}
       </div>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
         {(['S', 'I', 'R', 'Q'] as HealthState[]).map((key) => (
-          <span className="inline-flex items-center gap-2 text-[11px] text-[#627169]" key={key} data-testid={`legend-${key}`}>
+          <span className="inline-flex items-center gap-2 text-[11px] text-[var(--c-627169)]" key={key} data-testid={`legend-${key}`}>
             <i className="h-[7px] w-[7px] rounded-full" style={{ backgroundColor: STATE_META[key].color }} />
             {STATE_META[key].label}
           </span>
@@ -105,11 +106,11 @@ function SeriesChart({ history }: { history: HistoryPoint[] }) {
 
 function AgentMap({ agents, size }: { agents: Agent[]; size: number }) {
   return (
-    <div className="relative aspect-square max-h-[410px] overflow-hidden rounded-lg border border-[#dfdacf] map-grid" data-testid="agent-map" role="img" aria-label="Live agent map">
-      <div className="absolute inset-3 rounded border border-[#b8c2b9]/80" />
+    <div className="relative aspect-square max-h-[410px] overflow-hidden rounded-lg border border-[var(--c-dfdacf)] map-grid" data-testid="agent-map" role="img" aria-label="Live agent map">
+      <div className="absolute inset-3 rounded border border-[var(--c-b8c2b9)]/80" />
       <div className="absolute left-4 top-4 eyebrow">FIELD / 01</div>
-      <div className="absolute bottom-3 left-4 mono text-[9px] text-[#9aa39a]">0</div>
-      <div className="absolute bottom-3 right-4 mono text-[9px] text-[#9aa39a]">{size}</div>
+      <div className="absolute bottom-3 left-4 mono text-[9px] text-[var(--c-9aa39a)]">0</div>
+      <div className="absolute bottom-3 right-4 mono text-[9px] text-[var(--c-9aa39a)]">{size}</div>
       {agents.map((agent) => (
         <span
           key={agent.id}
@@ -127,7 +128,7 @@ function AgentMap({ agents, size }: { agents: Agent[]; size: number }) {
           }}
         />
       ))}
-      {agents.length === 0 && <div className="absolute inset-0 grid place-items-center text-sm text-[#78857c]">Preparing population…</div>}
+      {agents.length === 0 && <div className="absolute inset-0 grid place-items-center text-sm text-[var(--c-78857c)]">Preparing population…</div>}
     </div>
   );
 }
@@ -159,13 +160,13 @@ function ParameterEditor({
         <div>
           <h2 className="panel-heading mt-1 text-[18px] font-bold">Model parameters</h2>
         </div>
-        <SlidersHorizontal size={17} strokeWidth={1.7} className="text-[#718078]" />
+        <SlidersHorizontal size={17} strokeWidth={1.7} className="text-[var(--c-718078)]" />
       </div>
       <div className="max-h-[670px] overflow-y-auto pr-1">
         {GROUPS.map((group) => (
           <div className="mb-4" key={group}>
             <div className="mb-2 flex items-center gap-2">
-              <span className="eyebrow">{group}</span><span className="h-px flex-1 bg-[#e9e5dc]" />
+              <span className="eyebrow">{group}</span><span className="h-px flex-1 bg-[var(--c-e9e5dc)]" />
             </div>
             {PARAMS.filter((item) => item.group === group).map((item) => {
               const value = params[item.key];
@@ -183,8 +184,8 @@ function ParameterEditor({
                 <div className="parameter-row py-3" key={item.key}>
                   <div className="flex items-start justify-between gap-2">
                     <label htmlFor={`param-${item.key}`} className="min-w-0">
-                      <span className="block text-[12px] font-semibold text-[#34483e]">{item.label}</span>
-                      <span className="mt-0.5 block text-[10px] leading-4 text-[#829087]">{item.detail}</span>
+                      <span className="block text-[12px] font-semibold text-[var(--c-34483e)]">{item.label}</span>
+                      <span className="mt-0.5 block text-[10px] leading-4 text-[var(--c-829087)]">{item.detail}</span>
                     </label>
                     <div className="flex shrink-0 items-center gap-1.5">
                       <input
@@ -197,7 +198,7 @@ function ParameterEditor({
                         onChange={(event) => update(item.key, event.target.value === '' ? Number.NaN : Number(event.target.value))}
                         aria-invalid={fieldError}
                       />
-                      {isProbability && <span className="mono text-[9px] text-[#7d8a80]">0–1</span>}
+                      {isProbability && <span className="mono text-[9px] text-[var(--c-7d8a80)]">0–1</span>}
                     </div>
                   </div>
                   <input
@@ -216,7 +217,7 @@ function ParameterEditor({
             })}
             {group === 'Intervention' && (
               <div
-                className="mt-3 rounded-lg border border-[#dce3d9] bg-[#eef2eb] px-3 py-2.5 text-[10px] leading-4 text-[#627368]"
+                className="mt-3 rounded-lg border border-[var(--c-dce3d9)] bg-[var(--c-eef2eb)] px-3 py-2.5 text-[10px] leading-4 text-[var(--c-627368)]"
                 data-testid="text-quarantine-probability-explanation"
               >
                 {cumulativeIsolationChance === null ? (
@@ -227,7 +228,7 @@ function ParameterEditor({
                     {(params.quarantineCompliance * 100).toFixed(1)}% compliance ={' '}
                     {(perTickIsolationChance * 100).toFixed(2)}% isolation chance per tick. Over{' '}
                     {params.recoveryTime} ticks, the chance an infected agent ever enters Q is about{' '}
-                    <strong className="text-[#385d4a]">{cumulativeIsolationChance.toFixed(1)}%</strong>.
+                    <strong className="text-[var(--c-385d4a)]">{cumulativeIsolationChance.toFixed(1)}%</strong>.
                   </>
                 )}
               </div>
@@ -236,9 +237,9 @@ function ParameterEditor({
         ))}
       </div>
       {errors.length > 0 && (
-        <div className="mt-2 rounded-lg border border-[#e7c7bd] bg-[#fbf0ec] px-3 py-2.5" role="alert" data-testid="validation-errors">
-          <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#a64e3e]"><AlertTriangle size={13} /> Review parameters</div>
-          <ul className="space-y-1 pl-4 text-[10px] leading-4 text-[#895347]">{errors.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}</ul>
+        <div className="mt-2 rounded-lg border border-[var(--c-e7c7bd)] bg-[var(--c-fbf0ec)] px-3 py-2.5" role="alert" data-testid="validation-errors">
+          <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--c-a64e3e)]"><AlertTriangle size={13} /> Review parameters</div>
+          <ul className="space-y-1 pl-4 text-[10px] leading-4 text-[var(--c-895347)]">{errors.map((error, index) => <li key={`${error}-${index}`}>{error}</li>)}</ul>
         </div>
       )}
     </section>
@@ -331,7 +332,7 @@ function App() {
       <header className="topbar sticky top-0 z-20">
         <div className="mx-auto flex max-w-[1540px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#244e40] text-[#f3f0e7]">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--c-244e40)] text-[var(--c-f3f0e7)]">
               <Activity size={19} strokeWidth={1.8} />
             </div>
             <div>
@@ -339,13 +340,14 @@ function App() {
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
-            <div className="hidden items-center gap-2 rounded-full border border-[#ded9cd] bg-[#f6f4ed] px-3 py-1.5 sm:flex">
-              <span className={`h-1.5 w-1.5 rounded-full ${running ? 'bg-[#d7634d] animate-pulse' : snapshot.finished ? 'bg-[#43836b]' : 'bg-[#99a29a]'}`} />
-              <span className="mono text-[10px] text-[#65746b]" data-testid="status-run">{statusLabel}</span>
+            <div className="hidden items-center gap-2 rounded-full border border-[var(--c-ded9cd)] bg-[var(--c-f6f4ed)] px-3 py-1.5 sm:flex">
+              <span className={`h-1.5 w-1.5 rounded-full ${running ? 'bg-[var(--c-d7634d)] animate-pulse' : snapshot.finished ? 'bg-[var(--c-43836b)]' : 'bg-[var(--c-99a29a)]'}`} />
+              <span className="mono text-[10px] text-[var(--c-65746b)]" data-testid="status-run">{statusLabel}</span>
             </div>
             <button data-testid="button-export-csv" onClick={exportCsv} className="button-secondary inline-flex items-center gap-2 rounded-md px-3 py-2 text-[11px] font-semibold">
               <ArrowDownToLine size={14} /> <span className="hidden sm:inline">Export CSV</span><span className="sm:hidden">CSV</span>
             </button>
+            <ThemeToggle />
           </div>
         </div>
       </header>
@@ -353,10 +355,10 @@ function App() {
       <div className="mx-auto max-w-[1540px] px-4 pb-10 pt-6 sm:px-6 lg:px-8">
         <section className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="fade-in">
-            <h1 className="display text-[30px] font-extrabold leading-tight tracking-[-.055em] text-[#203b31] sm:text-[38px]">Epidemic Simulator</h1>
-            <p className="mt-1.5 max-w-xl text-[13px] leading-5 text-[#68766e]">Small-world epidemic simulation with user-specified variables.</p>
+            <h1 className="display text-[30px] font-extrabold leading-tight tracking-[-.055em] text-[var(--c-203b31)] sm:text-[38px]">Epidemic Simulator</h1>
+            <p className="mt-1.5 max-w-xl text-[13px] leading-5 text-[var(--c-68766e)]">Small-world epidemic simulation with user-specified variables.</p>
           </div>
-          <div className={`flex w-fit items-center gap-2 rounded-md px-3 py-2 text-[10px] ${dirty ? 'bg-[#f6e7d6] text-[#916238]' : 'bg-[#e7eee7] text-[#52735e]'}`} data-testid="status-configuration">
+          <div className={`flex w-fit items-center gap-2 rounded-md px-3 py-2 text-[10px] ${dirty ? 'bg-[var(--c-f6e7d6)] text-[var(--c-916238)]' : 'bg-[var(--c-e7eee7)] text-[var(--c-52735e)]'}`} data-testid="status-configuration">
             {dirty ? <Clock3 size={13} /> : <Check size={13} />}
             {dirty ? 'Draft changed · next run starts fresh' : 'Configuration matches current run'}
           </div>
@@ -370,12 +372,12 @@ function App() {
             { label: 'Run state', value: snapshot.finished ? 'Complete' : running ? 'Live' : snapshot.tick > 0 ? 'Paused' : 'Ready', suffix: '', icon: Check, id: 'completion-state' },
           ].map(({ label, value, suffix, icon: Icon, id }) => (
             <div key={id} className="panel flex min-h-[82px] items-center gap-3 px-4 py-3" data-testid={`metric-${id}`}>
-              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[#edf0e8] text-[#527260]"><Icon size={15} /></div>
+              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-[var(--c-edf0e8)] text-[var(--c-527260)]"><Icon size={15} /></div>
               <div className="min-w-0">
                 <div className="eyebrow !text-[9px]">{label}</div>
                 <div className="mt-0.5 flex items-baseline gap-1.5">
-                  <span className="mono text-[20px] font-medium leading-none text-[#253f34]" data-testid={`value-${id}`}>{value}</span>
-                  {suffix && <span className="text-[10px] text-[#849087]">{suffix}</span>}
+                  <span className="mono text-[20px] font-medium leading-none text-[var(--c-253f34)]" data-testid={`value-${id}`}>{value}</span>
+                  {suffix && <span className="text-[10px] text-[var(--c-849087)]">{suffix}</span>}
                 </div>
               </div>
             </div>
@@ -392,7 +394,7 @@ function App() {
                 </div>
                 <div className="flex flex-wrap gap-x-3 gap-y-1.5">
                   {(['S', 'I', 'R', 'Q'] as HealthState[]).map((key) => (
-                    <span className="flex items-center gap-1.5 text-[10px] text-[#6d7a70]" key={key} data-testid={`map-legend-${key}`}>
+                    <span className="flex items-center gap-1.5 text-[10px] text-[var(--c-6d7a70)]" key={key} data-testid={`map-legend-${key}`}>
                       <i className="h-2 w-2 rounded-full" style={{ backgroundColor: STATE_META[key].swatch }} />{key}
                     </span>
                   ))}
@@ -402,21 +404,21 @@ function App() {
                 <AgentMap agents={snapshot.agents} size={committedRef.current.boxSize} />
                 <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
                   {(['S', 'I', 'R', 'Q'] as HealthState[]).map((key) => (
-                    <div key={key} className="flex items-center justify-between rounded-lg border border-[#e8e4da] bg-[#f8f6ef] px-3 py-3" data-testid={`count-card-${key}`}>
+                    <div key={key} className="flex items-center justify-between rounded-lg border border-[var(--c-e8e4da)] bg-[var(--c-f8f6ef)] px-3 py-3" data-testid={`count-card-${key}`}>
                       <div className="flex items-center gap-2.5">
                         <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: STATE_META[key].swatch }} />
-                        <div><div className="text-[11px] font-semibold text-[#45584d]">{STATE_META[key].label}</div><div className="mono mt-0.5 text-[9px] text-[#8b958d]">{key}</div></div>
+                        <div><div className="text-[11px] font-semibold text-[var(--c-45584d)]">{STATE_META[key].label}</div><div className="mono mt-0.5 text-[9px] text-[var(--c-8b958d)]">{key}</div></div>
                       </div>
-                      <span className="mono text-[21px] text-[#2d493b]" data-testid={`count-${key}`}>{snapshot.counts[key]}</span>
+                      <span className="mono text-[21px] text-[var(--c-2d493b)]" data-testid={`count-${key}`}>{snapshot.counts[key]}</span>
                     </div>
                   ))}
-                  <div className="hidden rounded-lg border border-dashed border-[#d7d4c8] px-3 py-3 text-[10px] leading-4 text-[#7c897f] lg:block">
-                    <span className="mb-1 block font-semibold text-[#51695b]">Having trouble understanding what you're seeing?</span>
+                  <div className="hidden rounded-lg border border-dashed border-[var(--c-d7d4c8)] px-3 py-3 text-[10px] leading-4 text-[var(--c-7c897f)] lg:block">
+                    <span className="mb-1 block font-semibold text-[var(--c-51695b)]">Having trouble understanding what you're seeing?</span>
                     Each point represents one agent. Close proximity creates a possible transmission event.
                   </div>
                 </div>
               </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#ebe7de] pt-4">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--c-ebe7de)] pt-4">
                 <div className="flex flex-wrap items-center gap-2">
                   {!running ? (
                     <button data-testid="button-run" onClick={run} disabled={!valid || snapshot.finished} className="button-primary inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-[12px] font-semibold">
@@ -436,13 +438,13 @@ function App() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="eyebrow !text-[9px]">Playback</span>
-                  <select data-testid="select-speed" aria-label="Playback speed" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="rounded-md border border-[#d9d5c9] bg-[#f8f6ef] px-2 py-2 text-[11px] text-[#41584b] outline-none focus:border-[#6b8b77]">
+                  <select data-testid="select-speed" aria-label="Playback speed" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="rounded-md border border-[var(--c-d9d5c9)] bg-[var(--c-f8f6ef)] px-2 py-2 text-[11px] text-[var(--c-41584b)] outline-none focus:border-[var(--c-6b8b77)]">
                     {SPEEDS.map((option) => <option key={option} value={option}>{option}×</option>)}
                   </select>
-                  <FastForward size={14} className="text-[#87938a]" />
+                  <FastForward size={14} className="text-[var(--c-87938a)]" />
                 </div>
               </div>
-              {!valid && <p className="mt-2 text-[10px] text-[#a64e3e]" data-testid="text-actions-disabled">Correct the parameter errors to enable the simulation.</p>}
+              {!valid && <p className="mt-2 text-[10px] text-[var(--c-a64e3e)]" data-testid="text-actions-disabled">Correct the parameter errors to enable the simulation.</p>}
             </section>
 
             <section className="panel p-4 sm:p-5">
@@ -451,15 +453,15 @@ function App() {
                   <div className="eyebrow">Population over time</div>
                   <h2 className="panel-heading mt-1 text-[18px] font-bold">Health-state trajectories</h2>
                 </div>
-                <div className="mono rounded-md bg-[#f0eee6] px-2.5 py-1.5 text-[10px] text-[#77847a]" data-testid="text-history-points">{snapshot.history.length} observations</div>
+                <div className="mono rounded-md bg-[var(--c-f0eee6)] px-2.5 py-1.5 text-[10px] text-[var(--c-77847a)]" data-testid="text-history-points">{snapshot.history.length} observations</div>
               </div>
               <SeriesChart history={snapshot.history} />
             </section>
-            <section className="flex gap-3 rounded-lg border border-[#dfdbd0] bg-[#eeece3] px-4 py-3.5" data-testid="panel-limitations">
-              <CircleHelp size={16} className="mt-0.5 shrink-0 text-[#718275]" />
+            <section className="flex gap-3 rounded-lg border border-[var(--c-dfdbd0)] bg-[var(--c-eeece3)] px-4 py-3.5" data-testid="panel-limitations">
+              <CircleHelp size={16} className="mt-0.5 shrink-0 text-[var(--c-718275)]" />
               <div>
-                <h3 className="text-[11px] font-semibold text-[#41564a]">Hi, Mr. Bernknopf!</h3>
-                <p className="mt-1 text-[10px] leading-[1.65] text-[#758178]">This website is hosted by a parent site, so I did not entirely code it myself... I'm actually terrible with HTML. But there shouldn't be any horrid bugs! :)</p>
+                <h3 className="text-[11px] font-semibold text-[var(--c-41564a)]">Hi, Mr. Bernknopf!</h3>
+                <p className="mt-1 text-[10px] leading-[1.65] text-[var(--c-758178)]">This website is hosted by a parent site, so I did not entirely design it myself... I'm actually terrible with HTML. All of the Python, however, was mine! :)</p>
               </div>
             </section>
           </div>
@@ -468,8 +470,8 @@ function App() {
             <ParameterEditor params={params} errors={errors} update={updateParam} />
           </aside>
         </div>
-        <footer className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-[#ddd8cb] pt-4">
-          <div className="mono text-[9px] text-[#929b91]" data-testid="text-seed">RUN SEED {committedRef.current.seed} <span className="mx-1">/</span> TICK {snapshot.tick}</div>
+        <footer className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c-ddd8cb)] pt-4">
+          <div className="mono text-[9px] text-[var(--c-929b91)]" data-testid="text-seed">RUN SEED {committedRef.current.seed} <span className="mx-1">/</span> TICK {snapshot.tick}</div>
         </footer>
       </div>
     </main>
